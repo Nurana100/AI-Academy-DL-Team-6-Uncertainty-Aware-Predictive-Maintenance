@@ -1,0 +1,30 @@
+\section{Discussion and Limitations}
+\label{sec:discussion}
+
+\subsection{Model performance and limitations}
+
+The Point TCN achieved relatively stable test RMSE
+across five random seeds on all four C-MAPSS subsets.
+FD004 showed the highest prediction error.
+
+Several limitations should be considered when
+interpreting these results.
+
+\begin{itemize}
+    \item The Point TCN has a receptive field of 15
+    time steps, which is shorter than the 30-cycle
+    input window.
+
+    \item The LSTM and Gradient Boosting baselines
+    were evaluated using single-seed validation results.
+    Their performance cannot be directly compared with
+    the five-seed TCN test results.
+
+    \item The Point TCN produces deterministic RUL
+    estimates and does not explicitly quantify
+    predictive uncertainty.
+\end{itemize}
+
+Future work could investigate larger receptive fields,
+systematic hyperparameter optimization, and multi-seed
+evaluation of all comparison baselines.
