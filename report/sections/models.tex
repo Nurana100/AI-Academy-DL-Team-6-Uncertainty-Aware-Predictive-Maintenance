@@ -1,0 +1,15 @@
+\section{Models and Baselines}
+\label{sec:models}
+
+\subsection{Point TCN}
+The point-prediction baseline is a causal temporal convolutional network (TCN) that maps a window of sensor measurements to a scalar remaining useful life (RUL) estimate. It consists of three residual convolutional blocks with 64 channels, kernel size three, and dilation rates of 1, 2, and 4. Each block uses causal left padding, ReLU activation, dropout with probability 0.1, and an identity or $1\times1$ convolutional residual projection. The final time-step representation is mapped to the RUL estimate through a linear head. The resulting receptive field spans 15 time steps.
+
+The target RUL is divided by the shared RUL cap during training and predictions are rescaled to cycle units for evaluation. The default training configuration uses the Adam optimizer with learning rate $10^{-3}$, mean squared error loss, batch size 256, and 30 epochs. The model weights associated with the lowest validation RMSE are retained in memory and restored before prediction export. The architecture and preprocessing are shared with the uncertainty-aware extensions where applicable.
+
+\subsection{Comparison baselines}
+The LSTM baseline uses a single recurrent layer with 64 hidden units. A dropout layer with probability 0.1 and a linear regression head transform the last hidden representation into a scalar RUL prediction. It uses the shared data pipeline, normalized RUL targets, MSE loss, Adam with learning rate $10^{-3}$, batch size 256, and 30 epochs. Model selection is based on validation RMSE, with the best weights saved to a checkpoint.
+
+The gradient boosting baseline uses a histogram-based gradient boosting regressor. Each observed sensor window is summarized by the last value, mean, standard deviation, minimum, maximum, and least-squares temporal slope of each sensor. These features depend only on observations within the input window. The regressor uses squared-error loss, 200 boosting iterations, a learning rate of 0.05, and at most 31 leaf nodes per tree. Both comparison baselines are trained with the same shared preprocessing and engine-level data split as the point TCN.
+
+\subsection{Evaluation protocol}
+The point TCN prediction archive includes final test and validation outputs for seeds 42--46 on FD001--FD004. The available LSTM and gradient boosting logs contain single-seed validation results (seed 42); they are reported separately from final test results. Consequently, the validation comparisons are preliminary and do not establish a multi-seed test-set ranking. All three models produce point estimates rather than predictive intervals.
