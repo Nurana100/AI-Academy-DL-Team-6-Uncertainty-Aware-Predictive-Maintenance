@@ -37,9 +37,9 @@ The variance accounts for both individual model uncertainty and disagreement bet
 
 The probabilistic heads do not guarantee that nominal 90\% prediction intervals achieve 90\% coverage on unseen engines. We therefore apply split conformal calibration after training~\cite{vovk2005algorithmic,lei2018distribution,angelopoulos2021gentle}.
 
-For each subset, the validation engines are divided by engine into two disjoint groups. Half A is used for early stopping, while half B is reserved exclusively for calibration. To avoid treating correlated windows from the same engine as independent observations, calibration uses only the final chronological prediction for each engine. Each calibration group therefore contains $n=10$ engines.
+For each subset, the validation engines are divided by engine into two disjoint groups. Half A is used for early stopping, while half B is reserved exclusively for calibration. Calibration uses all windows of the half-B engines, so that it covers the whole engine life (the final window of a run-to-failure engine always has zero RUL). Half B contains 10, 26, 10 and 25 engines for FD001--FD004.
 
-For the Gaussian models, the non-conformity score for calibration engine $i$ is
+For the Gaussian models, the non-conformity score for calibration window $i$ is
 \begin{equation}
 s_i = \frac{|y_i-\mu_i|}{\sigma_i}.
 \end{equation}
@@ -61,13 +61,13 @@ The calibrated interval becomes
 \end{equation}
 A positive correction widens the interval, while a negative correction shrinks it.
 
-The correction is applied to the test predictions. Under the exchangeability assumption at the engine level, split conformal prediction provides a marginal coverage guarantee; it does not guarantee 90\% coverage for every individual subset. Since the calibration group contains only ten engines, the correction can be sensitive to individual calibration observations.
+The correction is applied to the test predictions. Split conformal prediction guarantees marginal coverage only for exchangeable calibration and test samples. Windows from one engine are correlated, and test cut-offs are not distributed like all validation windows, so the guarantee does not strictly hold here and coverage is assessed empirically.
 
 Figure~\ref{fig:conformal-coverage} compares empirical prediction interval coverage before and after conformal calibration.
 
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
-\includegraphics[width=\columnwidth]{figures/conformal_coverage.png}
+\includegraphics[width=\textwidth]{figures/conformal_coverage.png}
 \caption{Empirical prediction interval coverage before and after conformal calibration.}
 \label{fig:conformal-coverage}
-\end{figure}
+\end{figure*}

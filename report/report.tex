@@ -4,6 +4,7 @@
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{xcolor}
+\usepackage{url}
 
 \begin{document}
 
@@ -11,7 +12,7 @@
 Probabilistic RUL Prediction and Cost-Based Maintenance Policies}
 
 \author{
-\IEEEauthorblockN{Surname1, Given1 \quad Surname2, Given2 \quad Surname3, Given3 \quad Surname4, Given4 \quad Surname5, Given5}
+\IEEEauthorblockN{Aliyeva, Nurana \quad Bayramov, Baylar \quad Mehdiyev, Huseynali \\ Nematzada, Farah \quad Valishov, Araz}
 \IEEEauthorblockA{Team 6, AI Academy, National Artificial Intelligence Center, Baku, Azerbaijan}
 }
 
@@ -38,14 +39,15 @@ configurations. A stage-level analysis identifies
 middle-life prediction as particularly challenging,
 with higher RMSE and lower interval coverage across
 all four subsets. Under the illustrative cost model,
-the Gaussian probability-based policy achieves an
-average normalized cost of approximately 0.37,
-compared with 1.00 for always servicing and 2.08 for
-never servicing. These findings demonstrate the
-potential value of evaluating predictive accuracy,
-uncertainty reliability, and maintenance decisions
-together, while highlighting the limitations of small
-calibration samples and simulated benchmark data.
+all learned maintenance policies reach a similar average
+cost of 0.35--0.38, compared with 1.00 for always servicing
+and 2.08 for never servicing; uncertainty-aware rules show
+no clear advantage over a tuned point-prediction threshold.
+These findings highlight the value of evaluating accuracy,
+uncertainty reliability and maintenance decisions together,
+within the limits of small calibration sets and simulated
+data. Code: \url{https://github.com/Nurana100/uncertainty-aware-predictive-maintenance}
+(tag v1.0-final).
 \end{abstract}
 
 \input{sections/intro}

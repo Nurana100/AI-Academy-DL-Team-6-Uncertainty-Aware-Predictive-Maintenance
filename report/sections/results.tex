@@ -17,9 +17,7 @@ Table~\ref{tab:conformal} reports test-set coverage before and
 after conformal calibration. Calibration does not consistently
 move empirical coverage closer to the nominal 90\% level on
 every subset. In particular, some ensemble intervals become
-narrower and their observed coverage decreases. These results
-should be interpreted in light of the small calibration sample
-of ten engines per subset.
+narrower and their observed coverage decreases. These results should be interpreted in light of the small number of calibration engines (10 for FD001 and FD003, 26 for FD002 and 25 for FD004).
 
 \input{tables/conformal}
 
@@ -99,3 +97,16 @@ FD004 & Near failure & 10.74 & 94.1\% \\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\subsection{Maintenance decisions}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/decision_cost.png}
+  \caption{Mean maintenance cost per engine against the failure-to-service cost ratio for the Gaussian TCN. Never servicing is omitted.}
+  \label{fig:decision}
+\end{figure}
+
+\input{tables/decision}
+
+Table~\ref{tab:decision} and Fig.~\ref{fig:decision} compare the policies. All learned policies cost between 0.346 and 0.377, far below always servicing (1.000) and never servicing (2.079), and above the oracle (0.225). The differences between them are small, and we did not test them for statistical significance. The Point TCN with a tuned threshold (0.362) is comparable to the Gaussian probability rule (0.373), so in this setting predictive uncertainty gave no clear decision advantage. The lowest average was obtained by the Quantile TCN lower-bound threshold (0.346). Conformal calibration changed the costs only slightly.

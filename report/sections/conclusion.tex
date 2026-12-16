@@ -20,14 +20,8 @@ subsets and evaluation metrics. Increasing the
 ensemble size did not guarantee improved results.
 
 Conformal calibration also had model- and
-subset-dependent effects. The limited number of
-calibration engines made the estimated corrections
-sensitive to individual observations, and empirical
-coverage did not consistently reach the nominal
-90\% level. This highlights the need to assess
-calibration on sufficiently large and representative
-validation samples rather than assuming that
-post-processing alone ensures reliable coverage.
+subset-dependent effects, and empirical coverage did not
+consistently reach the nominal 90\% level.
 
 The stage-level analysis revealed that middle-life
 predictions were particularly challenging across
@@ -37,15 +31,11 @@ demonstrates why aggregate metrics should be
 supplemented with analyses of performance across
 the degradation process.
 
-Finally, the maintenance experiments showed that
-probabilistic predictions can support decision
-policies with lower average normalized costs than
-simple always-service and never-service baselines
-under the specified illustrative cost assumptions.
-These results demonstrate the potential value of
-combining RUL prediction with uncertainty-aware
-decision rules, but they do not establish real-world
-maintenance savings.
+Finally, the maintenance experiments showed that all
+learned policies cost much less than always or never
+servicing under the illustrative cost assumptions, but that
+uncertainty-aware rules had no clear advantage over a tuned
+point-prediction threshold.
 
 Overall, the findings emphasize that predictive
 accuracy, uncertainty reliability, and decision

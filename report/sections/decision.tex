@@ -28,53 +28,8 @@ We compare the following policies. The \emph{oracle} uses the true RUL and servi
 \end{equation}
 where $\Phi$ is the standard normal cumulative distribution function. This probability-based policy is evaluated for models that provide Gaussian predictive uncertainty.
 
-The point and lower-quantile thresholds are selected using validation predictions only. Threshold selection uses the final chronological prediction for each validation engine, rather than treating individual windows as independent observations. The test set is reserved for final policy evaluation.
-
-\subsection{Results}
-
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=\columnwidth]{figures/decision_cost.png}
-  \caption{Mean maintenance cost per engine against the failure-to-service cost ratio, for an inspection horizon of 30 cycles.}
-  \label{fig:decision}
-\end{figure}
-
-The probability-based policy achieved lower average costs than
-the point-threshold policy for all Gaussian models. Averaged
-across the four C-MAPSS subsets, evaluated seeds and cost ratios,
-the probability-rule costs were 0.373 for the Gaussian TCN,
-0.372 for the three-member ensemble, and 0.377 for the
-five-member ensemble. The Gaussian TCN point-threshold policy
-had an average cost of 1.792. The probability rule's average
-cost increased as the failure-to-service cost ratio increased,
-reflecting the greater penalty associated with waiting when
-failure costs are high.
-
-For models using a lower-quantile threshold, the lowest
-aggregate cost among the evaluated learned policies was 1.356
-for the conformally calibrated Gaussian TCN. The corresponding
-uncalibrated Gaussian TCN and quantile TCN policies achieved
-1.525 and 1.460, respectively. The point TCN point-threshold
-policy achieved 1.524. These results show that the choice of
-decision policy matters, and that the benefit of uncertainty
-estimation depends on how it is used.
-
-The always-service and never-service baselines had average
-costs of 1.000 and 2.079, respectively. The oracle achieved
-0.225, but assumes knowledge of the true RUL and is not
-available in practice.
-
-Conformal calibration did not consistently improve downstream
-decision costs. For the Gaussian TCN, the probability-rule
-average cost increased from 0.373 to 0.391 after calibration.
-The ensemble probability-rule costs also increased, from
-0.372 to 0.399 for the three-member ensemble and from
-0.377 to 0.398 for the five-member ensemble. In contrast,
-the Gaussian TCN lower-quantile policy improved from 1.525
-to 1.356 after calibration. Thus, calibration effects depend
-on the decision rule and model; improved interval coverage
-does not necessarily imply lower maintenance cost.
+The point and lower-quantile thresholds are selected using validation predictions only. Threshold selection uses all validation windows, so that the true RUL values cover the whole engine life. The final window of a run-to-failure validation engine always has $R=0$ and cannot be used on its own. The test set is reserved for final policy evaluation.
 
 \subsection{Limitations}
 
-The decision is made once at the cut-off of each test engine, and the cut-off positions are fixed by the data set. The cost ratios and inspection horizon are illustrative assumptions, and the data are simulated. Thresholds are selected using a relatively small validation group. In addition, the probability rule depends on the quality of the predicted uncertainty: inaccurate uncertainty estimates can lead to suboptimal maintenance decisions.
+The decision is made once at the cut-off of each test engine, and the cut-off positions are fixed by the data set. The cost ratios and inspection horizon are illustrative assumptions, and the data are simulated. Thresholds are selected on correlated windows from a small group of validation engines, whose RUL distribution differs from that of the test cut-offs. In addition, the probability rule depends on the quality of the predicted uncertainty: inaccurate uncertainty estimates can lead to suboptimal maintenance decisions.

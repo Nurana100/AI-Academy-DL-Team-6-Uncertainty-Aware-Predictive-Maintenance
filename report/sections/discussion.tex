@@ -37,10 +37,9 @@ coverage in our experiments. Its effect varied across
 models and subsets, and some calibrated configurations
 showed lower empirical coverage than their uncalibrated
 counterparts. This behavior should be interpreted in
-light of the small calibration sample: only ten
-validation engines were available per subset and run.
-Consequently, the estimated correction can be sensitive
-to individual calibration examples.
+light of the small number of calibration engines (10 to 26
+per subset) and the correlation between windows of the same
+engine.
 
 The conformal procedure provides a marginal coverage
 argument under exchangeability assumptions; it does
@@ -75,27 +74,15 @@ engines.
 
 \subsection{Implications for maintenance decisions}
 
-The decision-policy experiments demonstrate how
-probabilistic predictions can be used beyond
-estimating RUL. The Gaussian probability-based policy
-achieved an average normalized cost of approximately
-0.37, compared with 1.00 for the always-service
-baseline and 2.08 for the never-service baseline.
-The oracle policy achieved approximately 0.225, but
-requires knowledge of the true RUL and is therefore
-not available in practical deployment.
-
-The lower-quantile policy also produced competitive
-results. The conformally calibrated Gaussian TCN
-achieved an average cost of 1.356, compared with
-1.525 for the uncalibrated Gaussian TCN. However,
-calibration did not improve every model-policy
-combination. The relative performance of the policies
-also depends on the assumed failure-to-service cost
-ratio. These results should therefore be interpreted
-as an evaluation under the specified illustrative
-cost model, rather than evidence of real-world
-maintenance savings.
+All learned policies were much cheaper than always or never
+servicing (Table~\ref{tab:decision}), but they were close to
+each other. A tuned threshold on the point prediction did about
+as well as the uncertainty-aware rules. A likely reason is that
+the decision depends mostly on the predicted RUL near the
+30-cycle horizon, where the models are comparatively accurate,
+although we did not test this directly. The result depends on
+the illustrative cost model and is not evidence of real-world
+savings.
 
 \subsection{Limitations and future work}
 
@@ -123,10 +110,7 @@ interpreting the findings.
     They cannot be compared directly with the
     multi-seed test results of the main models.
 
-    \item Conformal calibration uses only ten
-    validation engines per subset and run. This
-    small calibration sample limits the stability
-    of the estimated correction.
+    \item Conformal calibration uses 10 to 26 validation engines per subset, with correlated windows. This limits the stability of the estimated correction.
 
     \item The maintenance decision analysis uses
     illustrative cost ratios and a fixed 30-cycle
