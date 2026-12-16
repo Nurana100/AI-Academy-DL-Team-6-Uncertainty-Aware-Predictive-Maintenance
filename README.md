@@ -13,11 +13,10 @@
 git clone https://github.com/Nurana100/uncertainty-aware-predictive-maintenance
 cd uncertainty-aware-predictive-maintenance
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\Activate.ps1
+# 2. Install PyTorch (pick one), then the rest
+pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cpu     # laptop (CPU)
+pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cu128   # server (CUDA 12.8)
 pip install -r requirements.txt
-
-# 2. Install PyTorch (pick one)
-pip install torch --index-url https://download.pytorch.org/whl/cpu     # laptop (CPU)
-pip install torch --index-url https://download.pytorch.org/whl/cu128   # server (CUDA 12.8)
 
 # 3. Get the data (see "Data" below), then check the pipeline
 python src/data.py
