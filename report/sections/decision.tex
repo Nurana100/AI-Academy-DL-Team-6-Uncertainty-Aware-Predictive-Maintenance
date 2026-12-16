@@ -2,38 +2,79 @@
 \label{sec:decision}
 
 \subsection{Cost model}
-At the cut-off of each test engine we choose between two actions. \emph{Servicing} the engine immediately costs $C_s$. \emph{Waiting} until the next inspection, $h$ cycles later, costs nothing if the engine survives, but a breakdown costs $C_f > C_s$ if the true remaining useful life $R$ is at most $h$:
+
+At the cut-off of each test engine, we choose between two actions. Servicing the engine immediately costs $C_s$. Waiting until the next inspection, $h$ cycles later, costs nothing if the engine survives, but a breakdown costs $C_f>C_s$ if the true remaining useful life $R$ is at most $h$:
 \begin{equation}
-  \mathrm{cost}(\text{service}) = C_s, \qquad
-  \mathrm{cost}(\text{wait}) = C_f \, \mathbf{1}[R \le h].
-  \label{eq:cost}
+\mathrm{cost}(\text{service})=C_s,\qquad
+\mathrm{cost}(\text{wait})=C_f\,\mathbf{1}[R\le h].
+\label{eq:cost}
 \end{equation}
-We report costs in units of $C_s$ and vary the ratio $C_f / C_s \in \{2, 5, 10, 20\}$. The horizon is $h = 30$ cycles, with $h = 15$ and $h = 50$ as a sensitivity check. These values are illustrative assumptions, not measured costs.
+We report costs in units of $C_s$ and evaluate the ratios
+$C_f/C_s\in\{2,5,10,20\}$. The inspection horizon is fixed at
+$h=30$ cycles. These values are illustrative assumptions rather
+than measured maintenance costs.
 
 \subsection{Policies}
-If the predictive distribution is correct, waiting is cheaper in expectation exactly when $C_f \Pr(R \le h) < C_s$. The optimal rule is therefore
+
+If the predictive distribution is accurate, waiting is cheaper in expectation when $C_f\Pr(R\le h)<C_s$. The probability-based decision rule is therefore
 \begin{equation}
-  \text{service} \iff \Pr(R \le h) > C_s / C_f .
-  \label{eq:bayes}
+\text{service}\iff\Pr(R\le h)>C_s/C_f.
+\label{eq:bayes}
 \end{equation}
-We compare the following policies. The \emph{oracle} knows the true $R$ and services exactly the engines that would fail within $h$ cycles; it is a lower bound. \emph{Never service} and \emph{always service} are the trivial references. The \emph{point threshold} services if the predicted RUL is at most a threshold $\tau$. The \emph{lower-quantile threshold} services if the lower end of the 90\% prediction interval is at most $\tau$. The \emph{probability rule} applies Eq.~\eqref{eq:bayes} with the Gaussian predictive distribution, $\Pr(R \le h) = \Phi\big((h - \mu)/\sigma\big)$, and needs no tuning. The thresholds $\tau$ are tuned on the validation windows and never on the test set.
+
+We compare the following policies. The \emph{oracle} uses the true RUL and services engines that would fail within the inspection horizon; it provides an idealized lower-bound reference. \emph{Never service} and \emph{always service} are simple baseline policies. The \emph{point threshold} services an engine when its predicted RUL is at most a threshold $\tau$. The \emph{lower-quantile threshold} services an engine when the lower end of its 90\% prediction interval is at most $\tau$. Finally, the \emph{probability rule} applies Eq.~\eqref{eq:bayes} using the Gaussian predictive distribution:
+\begin{equation}
+\Pr(R\le h)=\Phi\left(\frac{h-\mu}{\sigma}\right),
+\end{equation}
+where $\Phi$ is the standard normal cumulative distribution function. This probability-based policy is evaluated for models that provide Gaussian predictive uncertainty.
+
+The point and lower-quantile thresholds are selected using validation predictions only. Threshold selection uses the final chronological prediction for each validation engine, rather than treating individual windows as independent observations. The test set is reserved for final policy evaluation.
 
 \subsection{Results}
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=\columnwidth]{figures/decision_cost.png}
-  \caption{Expected cost per engine against the cost ratio $C_f/C_s$ (horizon $h = 30$).}
+  \caption{Mean maintenance cost per engine against the failure-to-service cost ratio, for an inspection horizon of 30 cycles.}
   \label{fig:decision}
 \end{figure}
 
-For the Gaussian TCN on FD001 at $h=30$, the point threshold had the lowest
-mean cost among the three prediction-based policies at $C_f/C_s=2$
-(0.340 per engine, averaged over five seeds).
-At ratio 5, the probability rule reduced the cost from 0.440 to 0.418
-relative to the point threshold, a 5\% saving.
-At ratios 10 and 20, the lower-quantile threshold was cheapest, with costs
-of 0.450 and 0.476 compared with 0.524 and 0.554 for the point threshold.
+The probability-based policy achieved lower average costs than
+the point-threshold policy for all Gaussian models. Averaged
+across the four C-MAPSS subsets, evaluated seeds and cost ratios,
+the probability-rule costs were 0.373 for the Gaussian TCN,
+0.372 for the three-member ensemble, and 0.377 for the
+five-member ensemble. The Gaussian TCN point-threshold policy
+had an average cost of 1.792. The probability rule's average
+cost increased as the failure-to-service cost ratio increased,
+reflecting the greater penalty associated with waiting when
+failure costs are high.
+
+For models using a lower-quantile threshold, the lowest
+aggregate cost among the evaluated learned policies was 1.356
+for the conformally calibrated Gaussian TCN. The corresponding
+uncalibrated Gaussian TCN and quantile TCN policies achieved
+1.525 and 1.460, respectively. The point TCN point-threshold
+policy achieved 1.524. These results show that the choice of
+decision policy matters, and that the benefit of uncertainty
+estimation depends on how it is used.
+
+The always-service and never-service baselines had average
+costs of 1.000 and 2.079, respectively. The oracle achieved
+0.225, but assumes knowledge of the true RUL and is not
+available in practice.
+
+Conformal calibration did not consistently improve downstream
+decision costs. For the Gaussian TCN, the probability-rule
+average cost increased from 0.373 to 0.391 after calibration.
+The ensemble probability-rule costs also increased, from
+0.372 to 0.399 for the three-member ensemble and from
+0.377 to 0.398 for the five-member ensemble. In contrast,
+the Gaussian TCN lower-quantile policy improved from 1.525
+to 1.356 after calibration. Thus, calibration effects depend
+on the decision rule and model; improved interval coverage
+does not necessarily imply lower maintenance cost.
 
 \subsection{Limitations}
-The decision is made once, at the cut-off of each engine, and the cut-off positions of the test engines are fixed by the data set. The costs and the horizon are illustrative, the data are simulated, and the thresholds are tuned on a small number of validation engines. The probability rule is only as good as the predicted uncertainty; if the uncertainty carries no information beyond the predicted RUL, it cannot beat a tuned threshold.
+
+The decision is made once at the cut-off of each test engine, and the cut-off positions are fixed by the data set. The cost ratios and inspection horizon are illustrative assumptions, and the data are simulated. Thresholds are selected using a relatively small validation group. In addition, the probability rule depends on the quality of the predicted uncertainty: inaccurate uncertainty estimates can lead to suboptimal maintenance decisions.

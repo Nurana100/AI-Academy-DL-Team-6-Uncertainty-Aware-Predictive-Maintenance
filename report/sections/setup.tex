@@ -1,0 +1,75 @@
+\section{Experimental Setup}
+\label{sec:setup}
+
+All experiments use the four NASA C-MAPSS subsets:
+FD001, FD002, FD003, and FD004. The data preparation
+procedure, sensor selection, operating-condition
+normalization, sliding-window construction, and RUL
+label generation are described in
+Section~\ref{sec:data}. All evaluated neural models
+use 30-cycle input windows and an RUL target capped
+at 125 cycles.
+
+\subsection{Data partitioning and reproducibility}
+
+The original training engines are partitioned by
+engine into training and validation groups. Twenty
+percent of the training engines are held out for
+validation, using seed 42. No engine is split across
+the training and validation groups.
+
+For probabilistic models, the validation engines are
+further divided into two groups. The first group
+(validation A) is used for model selection and
+early stopping. The second group (validation B) is
+reserved for conformal calibration. Calibration is
+therefore performed using engines that are separate
+from those used for early stopping.
+
+The individual Point TCN, Gaussian TCN, and Quantile
+TCN experiments use five random seeds (42--46).
+The Gaussian ensemble experiments use three outer
+seeds (42--44), with ensemble members trained using
+different random seeds. The five-member ensemble
+and its three-member ablation are evaluated using
+the same outer experimental runs.
+
+The LSTM and Gradient Boosting baselines are included
+as additional reference models. Their available
+results are single-seed validation results and are
+reported separately from the multi-seed test
+evaluation.
+
+\subsection{Evaluation protocol and metrics}
+
+Model performance is evaluated separately on each
+C-MAPSS test subset. The test set is reserved for
+final evaluation: it is not used for early stopping,
+conformal calibration, or selection of maintenance
+decision thresholds.
+
+Point prediction performance is assessed using
+root mean squared error (RMSE) and the NASA scoring
+function. For probabilistic models, uncertainty
+quality is assessed using prediction interval
+coverage (PICP) and mean prediction interval width
+(MPIW), with a nominal interval level of 90\%.
+Coverage and width are considered together because
+a wide interval can achieve high coverage while
+providing less informative predictions.
+
+Maintenance policies are evaluated using the
+normalized cost model described in
+Section~\ref{sec:decision}. Decision thresholds
+for learned threshold-based policies are selected
+using validation predictions only. The selected
+thresholds are then applied to the final test
+predictions. Costs are reported across the four
+failure-to-service cost ratios considered in the
+experiments.
+
+Unless otherwise stated, reported multi-seed
+summary statistics use the mean and sample standard
+deviation across the available experimental seeds.
+Ensemble results have three outer repetitions,
+whereas the individual TCN models have five.

@@ -1,0 +1,66 @@
+\section{Introduction}
+\label{sec:intro}
+
+Predictive maintenance uses equipment condition data to
+estimate degradation and support maintenance decisions
+before failures occur. Remaining useful life (RUL)
+prediction is an important part of this process: it
+estimates how many operating cycles remain before an
+asset reaches the end of its useful life. Accurate
+predictions can help reduce unexpected failures and
+avoid unnecessary maintenance. However, a point
+estimate alone does not describe how uncertain a
+prediction is.
+
+This limitation is important in practical maintenance
+settings. Two engines may receive the same predicted
+RUL while having very different levels of predictive
+uncertainty. Maintenance decisions based only on point
+estimates can therefore overlook the risk associated
+with an uncertain prediction. Probabilistic RUL
+prediction addresses this issue by providing
+information about the distribution of possible
+outcomes, which can be used to construct prediction
+intervals and estimate failure probabilities.
+
+This study evaluates uncertainty-aware RUL prediction
+and its use in cost-based maintenance decisions. We
+use the NASA C-MAPSS turbofan engine benchmark and
+compare deterministic and probabilistic approaches
+across its four subsets. The evaluated approaches
+include a point Temporal Convolutional Network (TCN),
+Gaussian and quantile TCNs, and Gaussian deep
+ensembles. We also examine split conformal calibration
+as a post-processing method for prediction intervals.
+
+Beyond prediction accuracy, we investigate whether
+uncertainty estimates can support maintenance
+decisions under an explicit cost model. We compare
+probability-based and quantile-based policies with
+simple baseline policies and an oracle reference.
+We additionally examine prediction performance across
+different stages of the engine lifecycle.
+
+The study makes three main contributions:
+\begin{itemize}
+    \item A comparative evaluation of deterministic
+    and probabilistic TCN-based RUL prediction,
+    including Gaussian ensembles and quantile
+    regression, across all four C-MAPSS subsets.
+
+    \item An empirical assessment of prediction
+    interval coverage, width, and split conformal
+    calibration, including the limitations associated
+    with a small calibration sample.
+
+    \item An evaluation of uncertainty-based
+    maintenance policies under an illustrative
+    cost model, together with an analysis of
+    prediction performance across RUL stages.
+\end{itemize}
+
+The objective is not to introduce a new neural
+architecture, but to examine the predictive,
+uncertainty, and decision-related trade-offs among
+these approaches under a consistent evaluation
+pipeline.

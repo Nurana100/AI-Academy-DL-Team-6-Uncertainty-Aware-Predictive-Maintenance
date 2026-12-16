@@ -3,7 +3,7 @@
 For every saved run of a model (test file + validation file, see runio.py):
   1. a, b = engine_masks(units, 0.5, seed=42): half B are the validation engines that were NOT used
      for early stopping (the training scripts stop on half A);
-  2. the conformal quantile q is computed on the windows of half B only (alpha = 0.10, a 90% interval);
+  2. the conformal quantile q is computed on the final prediction of each engine in half B (alpha = 0.10, a 90% interval);
   3. q is applied to the test windows and to ALL validation windows (so the decision module can tune
      on them) and the result is saved as <model>_conformal.
 
@@ -55,25 +55,50 @@ def select(r, mask):
     return {k: r[k][mask] for k in ("y_true", "mean", "lower", "upper")}
 
 
+def last_per_engine(r):
+    """Select the final validation prediction for each engine."""
+    units = np.asarray(r["units"])
+    last_idx = np.array(sorted({u: i for i, u in enumerate(units)}.values()), dtype=int)
+    return {
+        k: np.asarray(v)[last_idx]
+        if np.asarray(v).ndim > 0 and len(np.asarray(v)) == len(units)
+        else v
+        for k, v in r.items()
+    }
+
+
 def rmse(r):
     return float(np.sqrt(np.mean((r["mean"] - r["y_true"]) ** 2)))
 
 
 def calibrate(val, test, alpha=ALPHA):
-    """Returns (q, calibrated test, calibrated val, mask a, mask b). q comes from val half B only."""
-    a, b = engine_masks(val["units"], 0.5, seed=SPLIT_SEED)
+    """Calibrate using one final prediction per held-out validation engine."""
+    val_final = last_per_engine(val)
+    a, b = engine_masks(val_final["units"], 0.5, seed=SPLIT_SEED)
     out = {}
+
     if "std" in val:
-        q = conformal_gaussian(val["y_true"][b], val["mean"][b], val["std"][b], alpha)
+        q = conformal_gaussian(
+            val_final["y_true"][b],
+            val_final["mean"][b],
+            val_final["std"][b],
+            alpha
+        )
         for split, r in (("test", test), ("val", val)):
             lo, hi = apply_gaussian(r["mean"], r["std"], q)
             out[split] = dict(r, lower=lo, upper=hi, std=r["std"] * q / Z90)
     else:
-        q = conformal_cqr(val["y_true"][b], val["lower"][b], val["upper"][b], alpha)
+        q = conformal_cqr(
+            val_final["y_true"][b],
+            val_final["lower"][b],
+            val_final["upper"][b],
+            alpha
+        )
         for split, r in (("test", test), ("val", val)):
             lo, hi = apply_cqr(r["lower"], r["upper"], q)
             out[split] = dict(r, lower=lo, upper=hi)
-    return q, out["test"], out["val"], a, b
+
+    return q, out["test"], out["val"], val_final, a, b
 
 
 def find_runs(model, root="runs"):
@@ -92,7 +117,8 @@ def calibrate_model(model, root="runs", alpha=ALPHA):
     rows = []
     for fd, seed, test_path, val_path in find_runs(model, root):
         test, val = load(test_path), load(val_path)
-        q, test_c, val_c, a, b = calibrate(val, test, alpha)
+        q, test_c, val_c, val_final, a, b = calibrate(val, test, alpha)
+        val_final_c = last_per_engine(val_c)
         for split, r in (("test", test_c), ("val", val_c)):
             save_run(f"{model}_conformal", fd, seed, y_true=r["y_true"], mean=r["mean"],
                      lower=r["lower"], upper=r["upper"], std=r.get("std"),
@@ -101,7 +127,8 @@ def calibrate_model(model, root="runs", alpha=ALPHA):
                          rmse=rmse(test),
                          cov_raw=coverage(test), cov_cal=coverage(test_c),
                          width_raw=width(test), width_cal=width(test_c),
-                         cov_valA_raw=coverage(select(val, a)), cov_valA_cal=coverage(select(val_c, a))))
+                         cov_valA_raw=coverage(select(val_final, a)),
+                         cov_valA_cal=coverage(select(val_final_c, a))))
     return rows
 
 

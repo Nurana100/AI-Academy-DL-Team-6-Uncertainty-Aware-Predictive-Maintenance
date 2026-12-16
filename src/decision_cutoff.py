@@ -54,8 +54,28 @@ def tune_threshold(values, y_val, C_s, C_f, h, grid=None):
     return float(grid[i]), float(costs[i])
 
 
+def final_per_engine(val):
+    """Use only the final validation prediction for each engine."""
+    unit_key = "units" if "units" in val else "unit" if "unit" in val else None
+
+    # Demo data has no engine IDs, so leave it unchanged.
+    if unit_key is None:
+        return val
+
+    units = np.asarray(val[unit_key])
+    last_idx = np.array(sorted({u: i for i, u in enumerate(units)}.values()), dtype=int)
+
+    return {
+        k: np.asarray(v)[last_idx]
+        if np.asarray(v).ndim > 0 and len(np.asarray(v)) == len(units)
+        else v
+        for k, v in val.items()
+    }
+
+
 def evaluate_policies(val, test, C_s, C_f, h):
-    """Final test cost of every policy. Thresholds are tuned on `val`, never on `test`."""
+    """Tune thresholds on final validation predictions, then evaluate on test engines."""
+    val = final_per_engine(val)
     y = test["y_true"]
     out = {"oracle": oracle_cost(y, C_s, C_f, h),
            "never_service": cost(y, np.zeros(len(y), bool), C_s, C_f, h),

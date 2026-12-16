@@ -18,7 +18,34 @@ Probabilistic RUL Prediction and Cost-Based Maintenance Policies}
 \maketitle
 
 \begin{abstract}
-Abstract to be written. Code: https://github.com/Nurana100/uncertainty-aware-predictive-maintenance (tag v1.0-final).
+Reliable remaining useful life (RUL) prediction is
+important for predictive maintenance, but point estimates
+alone do not describe the uncertainty relevant to
+maintenance decisions. This study evaluates deterministic
+and probabilistic RUL prediction approaches on the four
+NASA C-MAPSS turbofan engine subsets. The comparison
+includes a Point Temporal Convolutional Network (TCN),
+Gaussian and quantile TCNs, and Gaussian deep ensembles.
+We assess prediction accuracy, 90\% prediction interval
+coverage and width, split conformal calibration, and
+cost-based maintenance policies. Individual TCN models
+are evaluated across five random seeds, while ensemble
+experiments use three outer seeds. The results show that
+probabilistic models achieve competitive prediction
+accuracy, but uncertainty quality and the effects of
+conformal calibration vary across subsets and model
+configurations. A stage-level analysis identifies
+middle-life prediction as particularly challenging,
+with higher RMSE and lower interval coverage across
+all four subsets. Under the illustrative cost model,
+the Gaussian probability-based policy achieves an
+average normalized cost of approximately 0.37,
+compared with 1.00 for always servicing and 2.08 for
+never servicing. These findings demonstrate the
+potential value of evaluating predictive accuracy,
+uncertainty reliability, and maintenance decisions
+together, while highlighting the limitations of small
+calibration samples and simulated benchmark data.
 \end{abstract}
 
 \input{sections/intro}
@@ -34,9 +61,10 @@ Abstract to be written. Code: https://github.com/Nurana100/uncertainty-aware-pre
 
 \section*{Tools \& Acknowledgements}
 
-Huseynali Mehdiyev used AI to assist with code development, debugging, experiment analysis, and manuscript drafting.
-
-% TODO: Add AI-assistance disclosures for the remaining team members.
+Claude and ChatGPT were used as supporting tools during
+code development, debugging, and report preparation.
+All experiments were run by the team, and the results
+were independently reviewed and analyzed by the team.
 
 \bibliographystyle{IEEEtran}
 \bibliography{refs}
