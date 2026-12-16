@@ -1,0 +1,47 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+This study evaluated deterministic and
+uncertainty-aware approaches to remaining useful
+life prediction on the four NASA C-MAPSS subsets.
+The comparison included Point TCN, Gaussian TCN,
+Quantile TCN, Gaussian deep ensembles, and split
+conformal calibration. We also examined how
+probabilistic predictions can be incorporated into
+cost-based maintenance policies.
+
+The experiments show that probabilistic models can
+achieve competitive RUL prediction performance
+while providing prediction intervals that are not
+available from a deterministic point estimate.
+However, no uncertainty representation or ensemble
+configuration consistently dominated across all
+subsets and evaluation metrics. Increasing the
+ensemble size did not guarantee improved results.
+
+Conformal calibration also had model- and
+subset-dependent effects, and empirical coverage did not
+consistently reach the nominal 90\% level.
+
+The stage-level analysis revealed that middle-life
+predictions were particularly challenging across
+all four subsets, with higher RMSE and lower
+interval coverage than the other stages. This
+demonstrates why aggregate metrics should be
+supplemented with analyses of performance across
+the degradation process.
+
+Finally, the maintenance experiments showed that all
+learned policies cost much less than always or never
+servicing under the illustrative cost assumptions, but that
+uncertainty-aware rules had no clear advantage over a tuned
+point-prediction threshold.
+
+Overall, the findings emphasize that predictive
+accuracy, uncertainty reliability, and decision
+quality should be evaluated together when
+developing predictive maintenance systems. Future
+work should consider larger calibration datasets,
+more extensive baseline evaluation, real-world
+engine data, and sequential maintenance policies
+with operationally validated costs.

@@ -4,6 +4,7 @@
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{xcolor}
+\usepackage{url}
 
 \begin{document}
 
@@ -11,14 +12,42 @@
 Probabilistic RUL Prediction and Cost-Based Maintenance Policies}
 
 \author{
-\IEEEauthorblockN{Surname1, Given1 \quad Surname2, Given2 \quad Surname3, Given3 \quad Surname4, Given4 \quad Surname5, Given5}
+\IEEEauthorblockN{Aliyeva, Nurana \quad Bayramov, Baylar \quad Mehdiyev, Huseynali \\ Nematzada, Farah \quad Valishov, Araz}
 \IEEEauthorblockA{Team 6, AI Academy, National Artificial Intelligence Center, Baku, Azerbaijan}
 }
 
 \maketitle
 
 \begin{abstract}
-Abstract to be written. Code: https://github.com/Nurana100/uncertainty-aware-predictive-maintenance (tag v1.0-final).
+Reliable remaining useful life (RUL) prediction is
+important for predictive maintenance, but point estimates
+alone do not describe the uncertainty relevant to
+maintenance decisions. This study evaluates deterministic
+and probabilistic RUL prediction approaches on the four
+NASA C-MAPSS turbofan engine subsets. The comparison
+includes a Point Temporal Convolutional Network (TCN),
+Gaussian and quantile TCNs, and Gaussian deep ensembles.
+We assess prediction accuracy, 90\% prediction interval
+coverage and width, split conformal calibration, and
+cost-based maintenance policies. Individual TCN models
+are evaluated across five random seeds, while ensemble
+experiments use three outer seeds. The results show that
+probabilistic models achieve competitive prediction
+accuracy, but uncertainty quality and the effects of
+conformal calibration vary across subsets and model
+configurations. A stage-level analysis identifies
+middle-life prediction as particularly challenging,
+with higher RMSE and lower interval coverage across
+all four subsets. Under the illustrative cost model,
+all learned maintenance policies reach a similar average
+cost of 0.35--0.38, compared with 1.00 for always servicing
+and 2.08 for never servicing; uncertainty-aware rules show
+no clear advantage over a tuned point-prediction threshold.
+These findings highlight the value of evaluating accuracy,
+uncertainty reliability and maintenance decisions together,
+within the limits of small calibration sets and simulated
+data. Code: \url{https://github.com/Nurana100/uncertainty-aware-predictive-maintenance}
+(tag v1.0-final).
 \end{abstract}
 
 \input{sections/intro}
@@ -34,9 +63,10 @@ Abstract to be written. Code: https://github.com/Nurana100/uncertainty-aware-pre
 
 \section*{Tools \& Acknowledgements}
 
-Huseynali Mehdiyev used AI to assist with code development, debugging, experiment analysis, and manuscript drafting.
-
-% TODO: Add AI-assistance disclosures for the remaining team members.
+Claude and ChatGPT were used as supporting tools during
+code development, debugging, and report preparation.
+All experiments were run by the team, and the results
+were independently reviewed and analyzed by the team.
 
 \bibliographystyle{IEEEtran}
 \bibliography{refs}

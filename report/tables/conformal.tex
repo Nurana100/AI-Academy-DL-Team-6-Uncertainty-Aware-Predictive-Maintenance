@@ -1,0 +1,30 @@
+\begin{table}[t]
+\centering
+\caption{Test coverage of the nominal 90\% interval before and after split conformal calibration (mean, with the standard deviation over seeds in parentheses).}
+\label{tab:conformal}
+\begin{tabular}{llcc}
+\toprule
+Subset & Model & Before & After \\
+\midrule
+FD001 & Gaussian TCN & 0.894 (0.013) & 0.882 (0.008) \\
+ & Ensemble ($M=3$) & 0.887 (0.012) & 0.870 (0.000) \\
+ & Ensemble ($M=5$) & 0.887 (0.006) & 0.857 (0.006) \\
+ & Quantile TCN & 0.888 (0.011) & 0.872 (0.022) \\
+\midrule
+FD002 & Gaussian TCN & 0.920 (0.010) & 0.893 (0.010) \\
+ & Ensemble ($M=3$) & 0.936 (0.002) & 0.889 (0.004) \\
+ & Ensemble ($M=5$) & 0.938 (0.004) & 0.889 (0.002) \\
+ & Quantile TCN & 0.917 (0.034) & 0.919 (0.013) \\
+\midrule
+FD003 & Gaussian TCN & 0.852 (0.024) & 0.838 (0.018) \\
+ & Ensemble ($M=3$) & 0.887 (0.015) & 0.850 (0.010) \\
+ & Ensemble ($M=5$) & 0.900 (0.010) & 0.850 (0.010) \\
+ & Quantile TCN & 0.872 (0.049) & 0.896 (0.032) \\
+\midrule
+FD004 & Gaussian TCN & 0.850 (0.025) & 0.885 (0.006) \\
+ & Ensemble ($M=3$) & 0.858 (0.016) & 0.878 (0.014) \\
+ & Ensemble ($M=5$) & 0.860 (0.015) & 0.882 (0.006) \\
+ & Quantile TCN & 0.842 (0.033) & 0.888 (0.017) \\
+\bottomrule
+\end{tabular}
+\end{table}

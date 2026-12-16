@@ -6,3 +6,9 @@ logs/
 *.out
 /runs_fake
 /runs_fake_out
+
+report.zip
+*.aux
+*.bbl
+*.blg
+*.log

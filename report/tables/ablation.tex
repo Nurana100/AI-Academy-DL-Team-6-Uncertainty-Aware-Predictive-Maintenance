@@ -1,0 +1,20 @@
+\begin{table*}[t]
+\centering
+\caption{Uncertainty ablation on the test sets: RMSE (cycles), coverage of the nominal 90\% interval and its mean width (cycles), averaged over seeds (Gaussian and quantile: 5 seeds; ensembles: 3 outer seeds). Conformal calibration uses validation half B only.}
+\label{tab:unc_ablation}
+\begin{tabular}{llccccccccccccc}
+\toprule
+Head & Size & Conformal & \multicolumn{3}{c}{FD001} & \multicolumn{3}{c}{FD002} & \multicolumn{3}{c}{FD003} & \multicolumn{3}{c}{FD004} \\
+ & & & RMSE & Cov. & Width & RMSE & Cov. & Width & RMSE & Cov. & Width & RMSE & Cov. & Width \\
+\midrule
+Gaussian & 1 & no & 16.66 & 0.894 & 53.7 & 16.48 & 0.920 & 54.3 & 18.84 & 0.852 & 49.5 & 19.29 & 0.850 & 49.3 \\
+Gaussian & 1 & yes & 16.66 & 0.882 & 49.6 & 16.48 & 0.893 & 47.5 & 18.84 & 0.838 & 45.7 & 19.29 & 0.885 & 57.3 \\
+Gaussian & 3 & no & 16.64 & 0.887 & 54.9 & 16.42 & 0.936 & 55.6 & 18.34 & 0.887 & 49.8 & 19.30 & 0.858 & 49.5 \\
+Gaussian & 3 & yes & 16.64 & 0.870 & 49.1 & 16.42 & 0.889 & 46.0 & 18.34 & 0.850 & 44.1 & 19.30 & 0.878 & 53.0 \\
+Gaussian & 5 & no & 16.52 & 0.887 & 55.0 & 16.34 & 0.938 & 55.7 & 18.16 & 0.900 & 49.8 & 19.25 & 0.860 & 49.6 \\
+Gaussian & 5 & yes & 16.52 & 0.857 & 47.9 & 16.34 & 0.889 & 46.0 & 18.16 & 0.850 & 43.8 & 19.25 & 0.882 & 52.7 \\
+Quantile & 1 & no & 17.90 & 0.888 & 53.7 & 16.77 & 0.917 & 51.6 & 19.02 & 0.872 & 44.2 & 19.99 & 0.842 & 46.2 \\
+Quantile & 1 & yes & 17.90 & 0.872 & 52.1 & 16.77 & 0.919 & 51.2 & 19.02 & 0.896 & 46.6 & 19.99 & 0.888 & 49.8 \\
+\bottomrule
+\end{tabular}
+\end{table*}

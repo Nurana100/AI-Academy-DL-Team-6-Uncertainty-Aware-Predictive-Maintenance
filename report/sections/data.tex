@@ -26,3 +26,19 @@ FD004 & 6 & 2 & 200 / 49 & 248 \\
 
 \subsection{Splits and preprocessing}
 To avoid leakage we split by engine, never by row: 20\% of the training engines of each subset form the validation set (fixed seed 42). The official test sets are used once, for the final numbers. We keep 14 of the 21 sensors; the seven that are constant or nearly constant in FD001 (s1, s5, s6, s10, s16, s18, s19) are dropped, and the same 14 sensors are used for all four subsets. The three operational settings are not given to the model as inputs; they are used only to identify the operating condition. Sensors are standardised separately within each operating condition, using statistics from the training engines only; in FD002 and FD004 the six conditions are found by $k$-means on the three operational settings. Inputs are sliding windows of 30 cycles, labelled with the RUL at the last cycle, and the RUL is capped at 125 cycles. Each test engine is represented by its last 30 cycles; engines with fewer cycles are padded by repeating their first row.
+
+Figure~\ref{fig:lifetimes} summarises the engine lifetime distributions across the C-MAPSS subsets. Figure~\ref{fig:sensor-trends} shows example sensor trajectories for FD001.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/lifetimes.png}
+\caption{Engine lifetime distributions in the NASA C-MAPSS data.}
+\label{fig:lifetimes}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/sensor_trends_fd001.png}
+\caption{Examples of sensor trajectories across operating cycles for the FD001 subset.}
+\label{fig:sensor-trends}
+\end{figure*}

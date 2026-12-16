@@ -69,4 +69,8 @@ The `data/` folder is not tracked by Git.
 
 ## Reproducing the headline result
 
-> TODO: one command goes here before the code freeze.
+```bash
+bash reproduce.sh
+```
+
+This rebuilds all result tables and figures from the saved predictions in `runs/`. It does not retrain the models and needs no GPU or dataset. Training scripts are `src/run_batch.py` (point, Gaussian, quantile, ensemble), `src/train_lstm.py` and `src/train_gb.py`.

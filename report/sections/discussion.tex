@@ -1,30 +1,136 @@
 \section{Discussion and Limitations}
 \label{sec:discussion}
 
-\subsection{Model performance and limitations}
+\subsection{Predictive performance}
 
-The Point TCN achieved relatively stable test RMSE
-across five random seeds on all four C-MAPSS subsets.
-FD004 showed the highest prediction error.
+The results show that probabilistic models provide
+competitive RUL predictions while also estimating
+predictive uncertainty. Gaussian TCNs and their
+ensembles achieved comparable RMSE across the four
+C-MAPSS subsets. Ensembles were competitive with the
+single Gaussian TCN, although their improvements were
+not uniform across all subsets and metrics. Increasing
+the ensemble size from three to five members did not
+consistently improve performance.
+
+The Quantile TCN provides an alternative uncertainty
+representation without assuming a Gaussian predictive
+distribution. Its performance was competitive on some
+subsets, but it did not consistently outperform the
+Gaussian models. These findings indicate that the
+choice of uncertainty representation involves trade-offs
+between point accuracy, interval coverage, and interval
+width rather than a universally superior approach.
+
+\subsection{Uncertainty estimation and calibration}
+
+The prediction intervals produced by the probabilistic
+models provide information that deterministic point
+estimates cannot offer. However, nominal 90\% coverage
+was not achieved consistently across all subsets and
+models. The results also show that narrower intervals
+do not necessarily imply better uncertainty estimates
+if their empirical coverage is insufficient.
+
+Conformal calibration did not uniformly improve
+coverage in our experiments. Its effect varied across
+models and subsets, and some calibrated configurations
+showed lower empirical coverage than their uncalibrated
+counterparts. This behavior should be interpreted in
+light of the small number of calibration engines (10 to 26
+per subset) and the correlation between windows of the same
+engine.
+
+The conformal procedure provides a marginal coverage
+argument under exchangeability assumptions; it does
+not guarantee 90\% coverage for every subset or
+degradation stage. The observed results therefore
+highlight the importance of evaluating calibration
+empirically rather than assuming that applying
+conformal prediction automatically produces the
+desired coverage.
+
+\subsection{Performance across degradation stages}
+
+The stage-level analysis reveals that prediction
+difficulty changes over the engine lifecycle. Across
+all four subsets, the middle-life stage has the
+highest average RMSE and the lowest average interval
+coverage. Near-failure predictions have the lowest
+RMSE in each subset. The difference is particularly
+visible in FD004, where middle-life RMSE is 26.05
+and coverage is 77.1\%.
+
+This pattern suggests that aggregate test metrics can
+hide differences in predictive performance at
+different stages of degradation. In particular,
+uncertainty estimates may be less reliable during
+middle life, making stage-specific evaluation
+important when assessing predictive maintenance
+systems. These stage-level values are descriptive
+averages across available model variants and should
+not be interpreted as guarantees for individual
+engines.
+
+\subsection{Implications for maintenance decisions}
+
+All learned policies were much cheaper than always or never
+servicing (Table~\ref{tab:decision}), but they were close to
+each other. A tuned threshold on the point prediction did about
+as well as the uncertainty-aware rules. A likely reason is that
+the decision depends mostly on the predicted RUL near the
+30-cycle horizon, where the models are comparatively accurate,
+although we did not test this directly. The result depends on
+the illustrative cost model and is not evidence of real-world
+savings.
+
+\subsection{Limitations and future work}
 
 Several limitations should be considered when
-interpreting these results.
+interpreting the findings.
 
 \begin{itemize}
-    \item The Point TCN has a receptive field of 15
-    time steps, which is shorter than the 30-cycle
-    input window.
+    \item The experiments use the simulated NASA
+    C-MAPSS benchmark. Results may not transfer
+    directly to real industrial equipment and
+    operational conditions.
+
+    \item The Point TCN has a receptive field of
+    15 time steps, shorter than the 30-cycle input
+    window. A larger receptive field may help capture
+    longer temporal dependencies.
+
+    \item The ensemble experiments use three outer
+    random seeds, while the individual TCN experiments
+    use five. Ensemble results therefore have fewer
+    independent repetitions.
 
     \item The LSTM and Gradient Boosting baselines
-    were evaluated using single-seed validation results.
-    Their performance cannot be directly compared with
-    the five-seed TCN test results.
+    have single-seed validation results only.
+    They cannot be compared directly with the
+    multi-seed test results of the main models.
 
-    \item The Point TCN produces deterministic RUL
-    estimates and does not explicitly quantify
-    predictive uncertainty.
+    \item Conformal calibration uses 10 to 26 validation engines per subset, with correlated windows. This limits the stability of the estimated correction.
+
+    \item The maintenance decision analysis uses
+    illustrative cost ratios and a fixed 30-cycle
+    decision horizon. It evaluates one decision at
+    the test cut-off rather than a complete sequence
+    of maintenance decisions over an engine's life.
+
+    \item The stage-level results are descriptive
+    averages. They do not establish conditional
+    coverage guarantees for individual degradation
+    stages or engines.
 \end{itemize}
 
-Future work could investigate larger receptive fields,
-systematic hyperparameter optimization, and multi-seed
-evaluation of all comparison baselines.
+Future work could investigate larger temporal
+receptive fields, systematic hyperparameter
+optimization, and multi-seed evaluation of all
+baseline models. Larger calibration sets and
+additional calibration strategies could also be
+studied to improve the reliability of prediction
+intervals. Finally, evaluating sequential
+maintenance decisions with realistic operational
+costs and real-world engine data would provide
+a stronger assessment of practical applicability.
