@@ -30,3 +30,4 @@ sympy==1.14.0
 threadpoolctl==3.8.0
 typing_extensions==4.16.0
 tzdata==2026.6
+torch==2.11.0
