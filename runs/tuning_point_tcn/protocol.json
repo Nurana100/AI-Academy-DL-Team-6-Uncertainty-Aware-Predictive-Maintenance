@@ -1,0 +1,51 @@
+{
+  "study": "post_hoc_validation_only_point_tcn",
+  "subsets": [
+    "FD001",
+    "FD002",
+    "FD003",
+    "FD004"
+  ],
+  "candidates": [
+    {
+      "name": "baseline",
+      "hidden": 64,
+      "lr": 0.001
+    },
+    {
+      "name": "lower_lr",
+      "hidden": 64,
+      "lr": 0.0005
+    },
+    {
+      "name": "smaller_hidden",
+      "hidden": 32,
+      "lr": 0.001
+    }
+  ],
+  "data_seed": 42,
+  "model_seed": 42,
+  "batch": 256,
+  "epochs": 10,
+  "levels": 3,
+  "dropout": 0.1,
+  "objective": "mean of four best validation RMSEs, equal subset weights",
+  "test_evaluation": false,
+  "device": "cpu",
+  "torch_version": "2.15.0+cpu",
+  "numpy_version": "2.5.5",
+  "pandas_version": "3.1.1",
+  "sklearn_version": "1.9.1",
+  "code_sha256": {
+    "src\\data.py": "1cdeef10eb8b3f9eeec4366c6e9f83d2e8abf309d3b0129c0a61f0f7125d820a",
+    "src\\train_point.py": "9fbe349212d4993eda14bded26779484f2e868819710e73a35d1518a55d620af",
+    "src\\metrics.py": "1de88782890ea5c6e1623a5b77cc91ed78db06ff2ad67694f37bb33c1a1a8790",
+    "C:\\Users\\user\\uncertainty-aware-predictive-maintenance\\src\\tune_point.py": "41e00cde441faa44271a381ace4a2ce105b628fb878524a79828bea153133a8c"
+  },
+  "train_sha256": {
+    "FD001": "963b5e22825b34d8b21c69e1aeb4af3e647050eb672ee8834ba4b5d91d2de0f8",
+    "FD002": "dac6c4dbc4e7c1bdeb5747da3d313d05c395bb99801b44a002b26a2ba13d788f",
+    "FD003": "2abbe9968cc5e8eb091980f51b20f62bb4127336d3482cb52071d53bf23329e2",
+    "FD004": "27ef6160b6a1dcb2613a88de9c239f763b223f02cdc41dc5cdedc5dc189b6218"
+  }
+}
