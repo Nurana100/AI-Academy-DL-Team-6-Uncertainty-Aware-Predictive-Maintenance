@@ -13,3 +13,6 @@ The gradient boosting baseline uses a histogram-based gradient boosting regresso
 
 \subsection{Evaluation protocol}
 The Point TCN was evaluated using seeds 42--46 on FD001--FD004. The LSTM and Gradient Boosting baselines were evaluated using seed 42 on the same held-out test engines, using previously saved checkpoints without retraining or hyperparameter changes. Their single-seed test results are reported separately from the multi-seed TCN experiments. All three models produce point estimates rather than predictive intervals.
+
+\subsection{Hyperparameter Screening}
+A supplementary post-hoc, validation-only screening compared three Point TCN configurations across all four subsets using seed 42 and 10 epochs. The original configuration achieved the lowest mean validation RMSE (17.91 cycles), compared with 18.47 and 18.49 for the alternatives. Therefore, the original configuration and previously reported test results were retained.

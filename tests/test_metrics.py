@@ -14,3 +14,10 @@ def test_picp_all_inside():
 
 def test_width():
     assert mean_width(np.array([0.0]), np.array([4.0])) == 4.0
+
+def test_empty_interval_has_zero_width_and_no_coverage():
+    lower = np.array([12.0])
+    upper = np.array([10.0])
+
+    assert mean_width(lower, upper) == 0.0
+    assert picp(np.array([11.0]), lower, upper) == 0.0

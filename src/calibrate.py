@@ -28,6 +28,7 @@ import pandas as pd
 
 from conformal import apply_cqr, apply_gaussian, conformal_cqr, conformal_gaussian, engine_masks
 from runio import save_run
+from metrics import mean_width
 
 MODELS = ["gaussian_tcn", "gaussian_ensemble3", "gaussian_ensemble", "quantile_tcn"]
 ALPHA = 0.10
@@ -48,7 +49,7 @@ def coverage(r):
 
 
 def width(r):
-    return float(np.mean(r["upper"] - r["lower"]))
+    return mean_width(r["lower"], r["upper"])
 
 
 def select(r, mask):
