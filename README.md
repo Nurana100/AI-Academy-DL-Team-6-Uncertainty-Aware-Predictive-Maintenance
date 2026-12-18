@@ -27,7 +27,7 @@ This rebuilds all result tables and figures from the saved predictions in `runs/
 
 ## Data
 
-NASA C-MAPSS turbofan engine degradation simulation (FD001-FD004). The dataset is needed only for retraining or for `python src/data.py`, not for `reproduce.sh`.
+NASA C-MAPSS turbofan engine degradation simulation (FD001-FD004). The dataset is needed for retraining, for `python src/data.py` and for the data tests in `tests/test_data.py`, but not for `reproduce.sh`.
 
 ```
 # Download and unzip into data/CMAPSS/
@@ -50,6 +50,7 @@ The `data/` folder is not tracked by Git. The NASA portal does not state a licen
 |---|---|
 | `src/` | Source code (data, models, training, calibration, decision simulation, evaluation) |
 | `runs/` | Saved predictions and metric logs from all experiments |
+| `runs/tuning_point_tcn/` | Supplementary validation-only Point TCN tuning (3 configurations, single seed, 10 epochs); the default configuration was kept and no reported result changed |
 | `report/` | IEEE paper (`report.tex`, `report.pdf`), tables and figures |
 | `presentation/` | Slides |
 | `tests/` | Unit tests (run with `pytest`; also run by CI on every push) |
