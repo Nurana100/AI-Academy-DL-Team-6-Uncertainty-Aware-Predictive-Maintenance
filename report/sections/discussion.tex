@@ -22,11 +22,17 @@ choice of uncertainty representation involves trade-offs
 between point accuracy, interval coverage, and interval
 width rather than a universally superior approach.
 The supplementary single-seed comparison showed that
-LSTM and Gradient Boosting outperformed Point TCN
-in point prediction accuracy. This highlights the
-importance of evaluating uncertainty quality separately
-from point accuracy. Their maintenance decision
-performance was not evaluated.
+LSTM and Gradient Boosting achieved lower RMSE and
+NASA scores than Point TCN across all four subsets.
+Gradient Boosting had the lowest unweighted mean RMSE
+across the four subsets (13.63 cycles), followed by
+LSTM (14.24) and Point TCN (17.85). However, LSTM
+performed better than Gradient Boosting on FD004.
+These results are based on one seed and do not establish
+a statistically reliable ranking across repeated runs.
+This highlights the importance of evaluating uncertainty
+quality separately from point accuracy. Their maintenance
+decision performance was not evaluated.
 
 \subsection{Uncertainty estimation and calibration}
 
