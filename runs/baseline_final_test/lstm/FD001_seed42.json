@@ -1,0 +1,15 @@
+{
+  "test_rmse": 13.81074333190918,
+  "nasa_score": 335.2232078456398,
+  "config": {
+    "subset": "FD001",
+    "seed": 42,
+    "epochs": 30,
+    "batch": 256,
+    "hidden": 64,
+    "lr": 0.001,
+    "device": "cpu",
+    "data_seed": 42,
+    "dropout": 0.1
+  }
+}

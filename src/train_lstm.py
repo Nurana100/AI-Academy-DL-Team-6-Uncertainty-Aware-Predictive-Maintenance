@@ -62,7 +62,7 @@ def run(args):
                   device=str(device), data_seed=42, dropout=0.1)
 
     if args.final_test:
-        out = Path('runs/lstm') / f'{stem}.npz'
+        out = Path('runs/baseline_final_test/lstm') / f'{stem}.npz'
         if out.exists():
             raise FileExistsError(f'{out} already exists; do not repeat final test.')
         saved = torch.load(checkpoint, map_location=device, weights_only=True)

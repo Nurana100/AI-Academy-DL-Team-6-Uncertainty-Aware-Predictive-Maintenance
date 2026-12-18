@@ -1,0 +1,18 @@
+﻿\begin{table*}[t]
+\centering
+\caption{Supplementary single-seed test comparison (seed 42). Lower RMSE and NASA scores indicate better point prediction performance.}
+\label{tab:baseline_final}
+\begin{tabular}{lrrrrrr}
+\toprule
+& \multicolumn{2}{c}{Point TCN}
+& \multicolumn{2}{c}{LSTM}
+& \multicolumn{2}{c}{Gradient Boosting} \\
+Subset & RMSE & NASA & RMSE & NASA & RMSE & NASA \\
+\midrule
+FD001 & 17.22 & 838.19 & 13.81 & 335.22 & 12.75 & 262.78 \\
+FD002 & 16.62 & 1498.75 & 14.40 & 1079.87 & 14.07 & 895.02 \\
+FD003 & 18.48 & 1182.30 & 13.98 & 528.98 & 12.39 & 277.38 \\
+FD004 & 19.06 & 2359.21 & 14.77 & 934.06 & 15.30 & 1168.78 \\
+\bottomrule
+\end{tabular}
+\end{table*}

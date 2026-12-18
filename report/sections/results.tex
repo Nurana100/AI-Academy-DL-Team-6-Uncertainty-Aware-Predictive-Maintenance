@@ -2,7 +2,7 @@
 \label{sec:results}
 
 \subsection{Main results}
-Table~\ref{tab:results} reports test RMSE and NASA score for every model and subset, together with the coverage and mean width of the nominal 90\% interval for the probabilistic models. Conformal variants reuse the point predictions of their uncalibrated counterparts, so their RMSE and NASA score are identical. Test RMSE lies between 16.3 and 20.0 cycles, and FD004 gives the highest RMSE for every model. Coverage of the uncalibrated intervals ranges from 0.84 to 0.94.
+Table~\ref{tab:results} reports test RMSE and NASA score for the TCN-based model variants across all four subsets, together with the coverage and mean width of the nominal 90\% interval for the probabilistic models. Conformal variants reuse the point predictions of their uncalibrated counterparts, so their RMSE and NASA score are identical. Test RMSE lies between 16.3 and 20.0 cycles, and FD004 gives the highest RMSE for every model. Coverage of the uncalibrated intervals ranges from 0.84 to 0.94.
 
 \input{tables/results}
 
@@ -41,13 +41,14 @@ FD004 produced the highest RMSE, while FD001 achieved
 the lowest RMSE. The standard deviation of RMSE
 remained below one cycle across all four subsets.
 
-The LSTM and gradient boosting baselines demonstrated
-competitive validation performance. Their single-seed
-validation RMSE values ranged from 10.96 to 15.69 and
-from 12.13 to 16.85, respectively. However, multi-seed
-test results were not available for these baselines.
-Therefore, these preliminary validation results do
-not establish a definitive test-set model ranking.
+Table~\ref{tab:baseline_final} presents a supplementary
+test comparison using seed 42. Both LSTM and Gradient
+Boosting achieved lower RMSE and NASA scores than
+Point TCN across all four subsets. However, their
+single-seed results do not establish a multi-seed
+performance ranking.
+
+\input{tables/baseline_final}
 
 
 
@@ -56,7 +57,7 @@ not establish a definitive test-set model ranking.
 We further examine prediction performance across three RUL
 stages: early life, middle life, and near failure. Table~\ref{tab:stage}
 reports the mean RMSE and prediction interval coverage for
-each subset, averaged across the available model variants.
+each subset, averaged across the TCN-based model variants.
 
 A consistent pattern appears across all four subsets.
 The middle-life stage has the highest RMSE and lowest
@@ -75,7 +76,7 @@ hide important differences across the engine lifecycle.
 
 \begin{table}[t]
 \centering
-\caption{Mean RMSE and prediction interval coverage by RUL stage, averaged across available model variants.}
+\caption{Mean RMSE and prediction interval coverage by RUL stage, averaged across TCN-based model variants.}
 \label{tab:stage}
 \begin{tabular}{llcc}
 \toprule

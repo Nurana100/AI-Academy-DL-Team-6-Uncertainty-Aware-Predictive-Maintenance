@@ -39,7 +39,7 @@ The `data/` folder is not tracked by Git. The NASA portal does not state a licen
 ## Approach
 
 - **Data:** engine-level train/validation split (seed 42), per-operating-condition scaling, 30-cycle windows, RUL capped at 125.
-- **Models:** Point TCN, plus LSTM and Gradient Boosting reference baselines (single-seed validation results).
+- **Models:** Point TCN, plus LSTM and Gradient Boosting reference baselines (single-seed validation and test results).
 - **Uncertainty:** Gaussian and quantile TCN heads, deep ensembles (M=3 and M=5), and split conformal calibration (conformalised quantile regression for the quantile head).
 - **Decision simulation:** point-threshold, lower-bound and probability-rule maintenance policies under an illustrative failure/service cost model.
 - **Evaluation:** RUL RMSE, NASA score, 90% interval coverage and width, expected maintenance cost.
@@ -56,6 +56,7 @@ The `data/` folder is not tracked by Git. The NASA portal does not state a licen
 | `tests/` | Unit tests (run with `pytest`; also run by CI on every push) |
 | `reproduce.sh` | One-command rebuild of tables and figures |
 | `contribution_report.pdf` | Contribution report |
+| `runs/baseline_final_test/` | Supplementary seed-42 baseline predictions and evaluation results |
 
 Training scripts: `src/run_batch.py` (point, Gaussian, quantile, ensemble), `src/train_lstm.py`, `src/train_gb.py`.
 
