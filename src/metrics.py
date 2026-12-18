@@ -17,7 +17,8 @@ def picp(true, lower, upper):
 
 
 def mean_width(lower, upper):
-    return float(np.mean(upper - lower))
+    """Empty prediction intervals have zero width."""
+    return float(np.mean(np.maximum(upper - lower, 0.0)))
 
 
 def pinball(true, pred, q):
