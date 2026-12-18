@@ -7,3 +7,4 @@ python src/run_decision_all.py
 python src/evaluate.py
 python src/ablation.py
 python src/decision_report.py
+python src/summarize_baseline_final.py

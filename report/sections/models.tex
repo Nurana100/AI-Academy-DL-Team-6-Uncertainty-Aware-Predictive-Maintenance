@@ -12,9 +12,7 @@ The LSTM baseline uses a single recurrent layer with 64 hidden units. A dropout 
 The gradient boosting baseline uses a histogram-based gradient boosting regressor. Each observed sensor window is summarized by the last value, mean, standard deviation, minimum, maximum, and least-squares temporal slope of each sensor. These features depend only on observations within the input window. The regressor uses squared-error loss, 200 boosting iterations, a learning rate of 0.05, and at most 31 leaf nodes per tree. Both comparison baselines are trained with the same shared preprocessing and engine-level data split as the point TCN.
 
 \subsection{Evaluation protocol}
-The point TCN prediction archive includes final test and validation outputs for seeds 42--46 on FD001--FD004. The available LSTM and gradient boosting logs contain single-seed validation results (seed 42); they are reported separately from final test results. Consequently, the validation comparisons are preliminary and do not establish a multi-seed test-set ranking. All three models produce point estimates rather than predictive intervals.
-
+The Point TCN was evaluated using seeds 42--46 on FD001--FD004. The LSTM and Gradient Boosting baselines were evaluated using seed 42 on the same held-out test engines, using previously saved checkpoints without retraining or hyperparameter changes. Their single-seed test results are reported separately from the multi-seed TCN experiments. All three models produce point estimates rather than predictive intervals.
 
 \subsection{Hyperparameter Screening}
-
 A supplementary post-hoc, validation-only screening compared three Point TCN configurations across all four subsets using seed 42 and 10 epochs. The original configuration achieved the lowest mean validation RMSE (17.91 cycles), compared with 18.47 and 18.49 for the alternatives. Therefore, the original configuration and previously reported test results were retained.

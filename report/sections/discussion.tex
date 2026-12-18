@@ -21,6 +21,12 @@ Gaussian models. These findings indicate that the
 choice of uncertainty representation involves trade-offs
 between point accuracy, interval coverage, and interval
 width rather than a universally superior approach.
+The supplementary single-seed comparison showed that
+LSTM and Gradient Boosting outperformed Point TCN
+in point prediction accuracy. This highlights the
+importance of evaluating uncertainty quality separately
+from point accuracy. Their maintenance decision
+performance was not evaluated.
 
 \subsection{Uncertainty estimation and calibration}
 
@@ -105,10 +111,9 @@ interpreting the findings.
     use five. Ensemble results therefore have fewer
     independent repetitions.
 
-    \item The LSTM and Gradient Boosting baselines
-    have single-seed validation results only.
-    They cannot be compared directly with the
-    multi-seed test results of the main models.
+    \item LSTM and Gradient Boosting were evaluated using
+    only one random seed. Multi-seed evaluation is needed
+    to assess their performance variability reliably.
 
     \item Conformal calibration uses 10 to 26 validation engines per subset, with correlated windows. This limits the stability of the estimated correction.
 

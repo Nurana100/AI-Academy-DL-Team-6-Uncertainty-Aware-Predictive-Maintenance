@@ -1,0 +1,21 @@
+{
+  "config": {
+    "subset": "FD004",
+    "seed": 42,
+    "data_seed": 42,
+    "max_iter": 200,
+    "max_leaf_nodes": 31,
+    "learning_rate": 0.05,
+    "early_stopping": false,
+    "features": [
+      "last",
+      "mean",
+      "std",
+      "min",
+      "max",
+      "slope"
+    ]
+  },
+  "rmse": 15.295216225016814,
+  "nasa_score": 1168.782957526048
+}

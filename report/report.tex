@@ -31,11 +31,13 @@ We assess prediction accuracy, 90\% prediction interval
 coverage and width, split conformal calibration, and
 cost-based maintenance policies. Individual TCN models
 are evaluated across five random seeds, while ensemble
-experiments use three outer seeds. The results show that
-probabilistic models achieve competitive prediction
-accuracy, but uncertainty quality and the effects of
-conformal calibration vary across subsets and model
-configurations. A stage-level analysis identifies
+experiments use three outer seeds. The results show that probabilistic TCN models achieve
+comparable prediction accuracy to Point TCN, but
+uncertainty quality and the effects of conformal
+calibration vary across subsets and model configurations.
+In a supplementary single-seed comparison, LSTM and
+Gradient Boosting achieved lower prediction errors
+than Point TCN across all four subsets. A stage-level analysis identifies
 middle-life prediction as particularly challenging,
 with higher RMSE and lower interval coverage across
 all four subsets. Under the illustrative cost model,

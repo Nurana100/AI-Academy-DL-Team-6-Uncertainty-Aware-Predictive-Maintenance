@@ -31,7 +31,7 @@ def run(args):
     checkpoint = Path('checkpoints/gradient_boosting') / f'{stem}.joblib'
     val_dir = Path('runs/gradient_boosting_validation')
     if args.final_test:
-        out = Path('runs/gradient_boosting') / f'{stem}.npz'
+        out = Path('runs/baseline_final_test/gradient_boosting') / f'{stem}.npz'
         if out.exists():
             raise FileExistsError(f'{out} exists; do not repeat final test.')
         # Only load checkpoints created locally by this script.
