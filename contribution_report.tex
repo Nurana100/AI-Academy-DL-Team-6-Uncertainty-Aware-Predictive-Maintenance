@@ -1,61 +1,38 @@
-\documentclass[10pt,a4paper,landscape]{article}
-\usepackage[margin=1.5cm]{geometry}
-\usepackage{array}
-\setlength{\tabcolsep}{3pt}
+\documentclass[11pt,a4paper]{article}
+\usepackage[landscape,left=1.5cm,right=1.5cm,top=1.5cm,bottom=1.5cm]{geometry}
 \usepackage[T1]{fontenc}
-\renewcommand{\arraystretch}{1.3}
-\pagestyle{empty}
-
+\usepackage{cmap,lmodern}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlength{\tabcolsep}{4pt}
 \begin{document}
-
 \section*{Contribution Report}
-\textbf{Project:} Uncertainty-Aware Predictive Maintenance (DLE-AI-202, Cohort II 2026) \hfill
-\textbf{Repository:} github.com/Nurana100/uncertainty-aware-predictive-maintenance
+{\small\textbf{Project:} Uncertainty-Aware Predictive Maintenance (DLE-AI-202, Cohort II 2026)\hfill \textbf{Repository:} github.com/Nurana100/uncertainty-aware-predictive-maintenance}
 
-\bigskip
-\small
-\begin{tabular}{|p{3.4cm}|p{2.8cm}|p{4.4cm}|p{4.4cm}|p{3.8cm}|p{3cm}|p{3.2cm}|}
+\vspace{2pt}
+{\fontsize{9}{10.8}\selectfont
+\begin{tabular}{|p{88pt}|p{78pt}|p{121pt}|p{118pt}|p{101pt}|p{80pt}|p{87pt}|}
 \hline
-\textbf{Member name} & \textbf{Module owned} & \textbf{Code} & \textbf{Report sections} &
-\textbf{Experiments} & \textbf{Slides} & \textbf{Other} \\
-\hline
-Aliyeva, Nurana & Data & TODO & TODO & TODO & TODO & TODO \\ \hline
-Nematzada, Farah & Evaluation, writing, repo & Metrics code (RMSE, NASA score, coverage, interval width, pinball loss) and its tests; evaluation script that reads prediction files and writes result tables; fake-prediction generator and tests (for testing only) & IEEE LaTeX skeleton and shared bibliography; Results section skeleton; Related Work paragraph & TODO (evaluation of the final predictions, results tables) & TODO (2--3 slides on evaluation) & Reviewed and approved two Data-module pull requests; investigated failing CI checks; assembling this report \\ \hline
-Mehdiyev, Huseynali & Models, GPU contact, experiment tracking
-& Point TCN, LSTM and Gradient Boosting baselines; CUDA support,
-checkpointing and experiment logging; model results aggregation
-& Models and Baselines; Point Prediction Accuracy;
-Related Work; Discussion and Limitations
-& Baseline training on FD001--FD004; aggregation of five-seed
-Point TCN results; RMSE and NASA Score analysis
-& TODO (2--3 slides on models and results);
-& Repository testing and pull requests \\ \hline
-Bayramov, Baylar & Uncertainty & TODO & TODO & TODO & TODO & TODO \\ \hline
-Valishov, Araz & Decision simulation & TODO & TODO & TODO & TODO & TODO \\ \hline
-\end{tabular}
+\textbf{Member name} & \textbf{Module owned} & \textbf{Code} & \textbf{Report sections} & \textbf{Experiments} & \textbf{Slides} & \textbf{Other} \\ \hline
+Aliyeva, Nurana & Data & Data pipeline (\texttt{src/data.py}): engine-level train/validation split, per-operating-condition scaling, 30-cycle windows, RUL cap at 125; data tests & Most of the report text, written and integrated in the IEEE \LaTeX{} source; Dataset and Preprocessing & Ran all GPU experiments for all models on FD001--FD004 & Problem slide (2); data and windows (4) & Created the repository and README; creates the final tag \\ \hline
+Nematzada, Farah & Evaluation, writing, repo & Metrics code (RMSE, NASA score, coverage, interval width, pinball loss) with tests; evaluation script that builds the result tables; \texttt{reproduce.sh} & IEEE \LaTeX{} skeleton and bibliography; Related Work paragraph & Evaluation of the final predictions & Accuracy by life stage (5); interval coverage (6) & Reviewed two Data-module pull requests; repository cleanup \\ \hline
+Mehdiyev, Huseynali & Models, GPU contact, experiment tracking & Point TCN, LSTM and Gradient Boosting baselines; CUDA support, checkpointing and experiment logging; model results aggregation & Models and Baselines; Point Prediction Accuracy; Related Work; Discussion and Limitations & Baseline set-up for FD001--FD004; aggregation of five-seed Point TCN results; RMSE and NASA Score analysis & Models in ``How it works'' (4); accuracy results (5) & Repository testing and pull requests \\ \hline
+Bayramov, Baylar & Uncertainty & Gaussian and quantile heads; deep ensembles; split conformal calibration code and tests & Uncertainty Quantification (probabilistic heads, deep ensemble, conformal calibration) & Uncertainty experiment set-up (Gaussian, quantile, ensemble, conformal calibration) & ``A range instead of one number'' (3); reliability of the 90\% range (6) & -- \\ \hline
+Valishov, Araz & Decision simulation & Cost model and maintenance policies (oracle, always and never service, point threshold, lower-quantile threshold, probability rule); decision tables and figure & Maintenance Decisions & Policy comparison across failure-to-service cost ratios 2--20 at a 30-cycle horizon on all four subsets & Cost comparison (7); ``What the engineer sees'' (8) & -- \\ \hline
+\end{tabular}}
 
-\normalsize
-\bigskip
-\subsection*{Statements}
-Each member writes two or three sentences about their own contribution. All members have read and agree with this report.
+\section*{Statements}
+Each member writes two or three sentences about their own contribution.
 
-\paragraph{Aliyeva, Nurana.} TODO
+\textbf{Aliyeva, Nurana.} I own the Data module: I built the data pipeline every model uses (engine-level split, per-condition scaling, 30-cycle windows, RUL cap at 125) with its tests, and I ran all the GPU experiments for the team. I wrote most of the report and assembled it in the IEEE \LaTeX{} source. I also created the repository and README and made the problem and data slides.
 
-\paragraph{Nematzada, Farah.} I own evaluation, writing and the repository. I set up the metrics and evaluation code that reads every model's prediction files and produces the result tables, the IEEE LaTeX skeleton, the Results section skeleton and the Related Work paragraph with its references. I wrote the metrics, evaluation and LaTeX section files; I ran and tested them, checked them against the team's file format, and committed them through pull requests. Still to do: run the evaluation on the final predictions, the reproduction script, per-group results, slides and the final paper merge.
+\textbf{Nematzada, Farah.} I own evaluation, writing and the repository. I wrote the metrics and evaluation code that turns every model's predictions into the result tables, the \texttt{reproduce.sh} script, the IEEE \LaTeX{} skeleton and the Related Work paragraph. I evaluated the final predictions, cleaned up the repository, made the accuracy-by-life-stage and coverage slides, and reviewed two Data-module pull requests.
 
-\paragraph{Mehdiyev, Huseynali.}
-I am responsible for the Models module, GPU coordination,
-and experiment tracking. I implemented the Point TCN,
-LSTM and Gradient Boosting baselines, added checkpointing,
-CUDA support and experiment logging, and aggregated
-the five-seed Point TCN results across all four C-MAPSS
-subsets. I also contributed to the Models and Baselines,
-Point Prediction Accuracy, Related Work, and Discussion
-and Limitations sections, investigated GPU connectivity
-issues, and resolved CI errors.
+\textbf{Mehdiyev, Huseynali.} I am responsible for the Models module, GPU coordination, and experiment tracking. I implemented the Point TCN, LSTM and Gradient Boosting baselines, added checkpointing, CUDA support and experiment logging, and aggregated the five-seed Point TCN results across all four C-MAPSS subsets. I also contributed to the Models and Baselines, Point Prediction Accuracy, Related Work, and Discussion and Limitations sections, made the model and accuracy slides, investigated GPU connectivity issues, and resolved CI errors.
 
-\paragraph{Bayramov, Baylar.} TODO
+\textbf{Bayramov, Baylar.} I own the Uncertainty module. I implemented the Gaussian and quantile heads, the deep ensembles and split conformal calibration, with tests, and set up the uncertainty experiments. I wrote the Uncertainty Quantification section of the report and made the slides on the range idea and on interval reliability.
 
-\paragraph{Valishov, Araz.} TODO
+\textbf{Valishov, Araz.} I own the Decision simulation module. I implemented the cost model and the maintenance policies, compared them across the failure-to-service cost ratios, and produced the decision tables and figure. I wrote the Maintenance Decisions section of the report and made the cost comparison and engineer-view slides.
 
+\section*{Agreement}
+All five members have read this report and agree with it.
 \end{document}
