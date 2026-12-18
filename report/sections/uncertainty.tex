@@ -60,6 +60,7 @@ The calibrated interval becomes
 [\hat q_{0.05}-\hat q,\;\hat q_{0.95}+\hat q].
 \end{equation}
 A positive correction widens the interval, while a negative correction shrinks it.
+If the calibrated lower bound exceeds the upper bound, the prediction interval is empty, has zero width, and is counted as a non-covered observation.
 
 The correction is applied to the test predictions. Split conformal prediction guarantees marginal coverage only for exchangeable calibration and test samples. Windows from one engine are correlated, and test cut-offs are not distributed like all validation windows, so the guarantee does not strictly hold here and coverage is assessed empirically.
 
