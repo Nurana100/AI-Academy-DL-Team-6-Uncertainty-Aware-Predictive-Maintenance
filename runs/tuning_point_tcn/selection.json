@@ -1,0 +1,15 @@
+{
+  "selected": {
+    "name": "baseline",
+    "hidden": 64,
+    "lr": 0.001,
+    "mean_val_rmse": 17.910562913150912,
+    "FD001": 18.255269893971658,
+    "FD002": 19.014635666742205,
+    "FD003": 15.599487444842552,
+    "FD004": 18.77285864704723
+  },
+  "validation_only": true,
+  "not_a_new_final_test_result": true,
+  "original_frozen_experiments_unchanged": true
+}
